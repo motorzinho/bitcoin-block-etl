@@ -104,8 +104,7 @@ says exactly where it helped.
 
 Claude also explained Bitcoin concepts (blocks, coinbase maturity, fees) and
 helped me diagnose errors I hit locally, such as pointing `bitcoin-cli` at the
-wrong data directory. I ran every command and every fix myself. [I also used
-<other tool> for <what>.]
+wrong data directory. I ran every command and every fix myself.
 
 My rule for this repository: I only commit code I can explain line by line.
 When a pull request includes AI-suggested code, its description says so.

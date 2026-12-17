@@ -1,4 +1,4 @@
-"""Helpers for reading blocks from a Bitcoin Core node ."""
+"""Helpers for reading blocks from a Bitcoin Core node."""
 
 import json
 import os
