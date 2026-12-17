@@ -1,7 +1,7 @@
 # bitcoin-block-etl
 
-A small Python project that reads blocks from a Bitcoin Core node and, in the
-end, loads them into SQL tables for analysis. It is a learning project built
+A simple Python project that reads blocks from a Bitcoin Core node and, in the
+end, loads them into SQL tables for analysis and answering questions. It is a learning project built
 on a local regtest network.
 
 ## Status
@@ -90,10 +90,25 @@ pytest
 
 ## How this was built
 
-I wrote the first version of the RPC helpers myself. I used an AI assistant
-(Claude) to explain Bitcoin concepts, review my code and suggest the project
-structure. I run and test everything locally and I should be able to explain
-every line in this repository.
+I built this project to learn Bitcoin internals and to practice contributing
+in public. I used an AI assistant (Claude, in chat) throughout, so this section
+says exactly where it helped.
+
+| Part | Who wrote it | How I checked it |
+|---|---|---|
+| First versions of `get_block` and `value_to_sats` | Me, following hints from Claude (use `subprocess` with a list of arguments, parse amounts as `Decimal`) | Ran against my local regtest node |
+| `_cli` helper, `BitcoinCliError`, environment-variable config, decimal validation in `value_to_sats` | Code suggested by Claude during review; I adapted and integrated it | Tested success and error cases by hand (missing node, block height out of range) |
+| Unit tests | Suggested by Claude and adapted by me | `pytest` |
+| Project layout and roadmap | Suggested by Claude | n/a |
+| This README | First draft by Claude; I edited it (and ran every command in it) | Followed the setup steps on a fresh regtest datadir |
+
+Claude also explained Bitcoin concepts (blocks, coinbase maturity, fees) and
+helped me diagnose errors I hit locally, such as pointing `bitcoin-cli` at the
+wrong data directory. I ran every command and every fix myself. [I also used
+<other tool> for <what>.]
+
+My rule for this repository: I only commit code I can explain line by line.
+When a pull request includes AI-suggested code, its description says so.
 
 ## License
 
