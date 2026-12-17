@@ -1,9 +1,9 @@
-"""Helpers  to reading blocks from a bitcoin-core node ."""
+"""Helpers for reading blocks from a Bitcoin Core node ."""
 
 import json
+import os
 import subprocess
 from decimal import Decimal
-import os
 
 BITCOIN_CLI = os.environ.get("BITCOIN_CLI", "bitcoin-cli")
 BITCOIN_DATADIR = os.environ.get("BITCOIN_DATADIR")
@@ -14,6 +14,7 @@ SATS_PER_BTC = Decimal(100_000_000)
 class BitcoinCliError(RuntimeError):
     """Runtime errors when calling the bitcoin-cli."""
 
+
 def _cli(*args: str) -> str:
     cmd = [BITCOIN_CLI, f"-chain={BITCOIN_CHAIN}"]
     if BITCOIN_DATADIR:
@@ -22,10 +23,11 @@ def _cli(*args: str) -> str:
     try:
         result = subprocess.run(cmd, check=True, capture_output=True, text=True)
     except FileNotFoundError as exc:
-        raise BitcoinCliError(f"{BITCOIN_CLI!r} não encontrado") from exc
+        raise BitcoinCliError(f"{BITCOIN_CLI!r} not found") from exc
     except subprocess.CalledProcessError as exc:
         raise BitcoinCliError(exc.stderr.strip()) from exc
     return result.stdout.strip()
+
 
 def get_block(height: int, verbosity: int = 3) -> dict:
     """Returns the block at the specified height as a Python dictionary."""
